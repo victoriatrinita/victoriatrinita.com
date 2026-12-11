@@ -92,6 +92,12 @@
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
 	}
 
+	@media (max-width: 600px) {
+		section:nth-of-type(2) div {
+			grid-template-columns: 1fr;
+		}
+	}
+
 	.wrapper {
 		display: grid;
 		padding: clamp(2em, 3vw, 4em) 1em;
