@@ -41,6 +41,8 @@
 	},
 	"dependencies": {
 		"@vercel/analytics": "^2.0.1",
+		"@vercel/functions": "^4.0.8",
+		"googleapis": "^191.0.0",
 		"yaml": "^2.9.0"
 	}
 }
