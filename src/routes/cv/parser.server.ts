@@ -1,6 +1,6 @@
 import type { docs_v1 } from 'googleapis/build/src/apis/docs/index.js';
 
-export type Run = { text: string; bold?: boolean; href?: string };
+type Run = { text: string; bold?: boolean; href?: string };
 export type Line = Run[];
 export type Block = {
 	kind: 'section' | 'entry' | 'project' | 'paragraph' | 'period' | 'bullet';
@@ -48,10 +48,9 @@ export function validate(cv: CVData) {
 		requireCV(Array.isArray(blocks) && blocks.length, 'Missing section or entry content');
 		for (const block of blocks) {
 			validateLine(block.line);
-			const label = plain(block.line).toLowerCase();
 			if (block.kind === 'section') {
 				requireCV(!parent, 'Unexpected section');
-				if (label === experience) {
+				if (plain(block.line).toLowerCase() === experience) {
 					requireCV(
 						!found && block.children?.some((b) => b.kind === 'entry'),
 						'Use one Professional Experience section with Heading 2 employers'
@@ -195,7 +194,7 @@ export function parseCV(doc: docs_v1.Schema$Document): CVData {
 			target.push(block);
 			bullets.push({ level, block });
 		} else {
-			const period = /^(?:[a-z]{3,9}\.?\s+)?(?:19|20)\d\d\b/i.test(plain(line));
+			const period = /^(?:[a-z]{3,9}\.?\s+)?(?:19|20)\d\d\b/i.test(label);
 			levels.at(-1)!.push({ kind: period ? 'period' : 'paragraph', line });
 		}
 	}

@@ -12,8 +12,9 @@ export function source() {
 
 export async function loadCV(force = false) {
 	try {
-		if (source() === 'fallback' && !force) return validate(fallback);
-		if (source() !== 'google-docs')
+		const configuredSource = source();
+		if (configuredSource === 'fallback' && !force) return validate(fallback);
+		if (configuredSource !== 'google-docs')
 			throw new InvalidCV('Google Docs source is disabled or invalid');
 		const key = 'cv-v1-' + env.GOOGLE_DOC_ID;
 		let previous: Snapshot | undefined;
