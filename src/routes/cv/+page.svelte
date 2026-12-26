@@ -64,41 +64,39 @@
 {/snippet}
 
 <main class="cv">
+	<h1>CV</h1>
 	{#if data.cv}
-		<button onclick={download} disabled={downloading}
-			><DownloadIcon size="14" />{downloading ? 'Preparing…' : 'Download PDF'}</button
-		>
+		<button onclick={download} disabled={downloading}>
+			<DownloadIcon size="14" />
+			{downloading ? 'Preparing…' : 'Download PDF'}
+		</button>
 		{#if failed}<p role="alert">Download failed. Please try again.</p>{/if}
 		<article>
 			<header>
-				<h1>{@render inline(data.cv.name)}</h1>
+				<p class="name">{@render inline(data.cv.name)}</p>
 				<p>{@render inline(data.cv.headline)}</p>
 			</header>
 			{@render blocks(data.cv.content)}
 		</article>
 	{:else}
-		<h1>CV</h1>
 		<p>The CV is temporarily unavailable. Please try again later.</p>
 	{/if}
 </main>
 
 <style>
-	@media screen {
-		:global(body:has(main.cv)) {
-			background: #f3f4f6;
-		}
-	}
 	main {
 		width: min(210mm, calc(100vw - 1.5rem));
-		margin: 1rem 0 2.5rem;
+		padding-top: clamp(2em, 3vw, 4em);
+		margin-bottom: 2.5rem;
 		margin-inline: calc(50% - min(105mm, 50vw - 0.75rem));
 		overflow-wrap: anywhere;
 	}
 	button {
+		width: fit-content;
+		margin: 0 0 0.4rem auto;
 		display: flex;
 		align-items: center;
 		gap: 0.45rem;
-		margin: 0 0 0.4rem auto;
 		padding: 0.6rem 0.2rem;
 		background: none;
 		border: 0;
@@ -112,39 +110,44 @@
 	article {
 		padding: clamp(1rem, 5vw, 12mm);
 		background: white;
-		box-shadow:
-			0 0 0 1px #17233c12,
-			0 3px 14px #17233c10;
-		font:
-			0.875rem/1.28 'New York',
-			Georgia,
-			serif;
+		font-size: 0.875rem;
+		line-height: 1.28;
 		color: #20232a;
 	}
-	h1,
-	h2,
 	h3,
-	h4,
 	p,
 	li {
 		color: inherit;
+	}
+	p {
 		line-height: inherit;
+	}
+	h1 {
+		margin: 1em 0 0.5em;
+		font-size: clamp(1.5rem, 4vw, 2rem);
+		font-weight: 700;
+		line-height: 1.5;
+		text-align: center;
 	}
 	header,
 	article > p {
 		text-align: center;
 	}
-	h1 {
+	.name {
 		font-size: clamp(1.35rem, 4vw, 1.75rem);
 		line-height: 1.1;
 		font-weight: 700;
 		letter-spacing: 0.035em;
-		text-wrap: balance;
+	}
+	p:not(.name) {
+		margin-top: 0.2em;
 	}
 	header p {
+		text-wrap: balance;
+	}
+	header p + p {
 		font-size: 1.08em;
 		font-weight: 600;
-		text-wrap: balance;
 	}
 	article > p,
 	.period {
@@ -162,12 +165,10 @@
 	}
 	h3,
 	h4 {
-		margin-top: 0.55em;
 		font-weight: 700;
-		font-size: 1em;
 	}
 	h3 {
-		font-family: Georgia, serif;
+		margin-top: 0.55em;
 		font-size: 1.05em;
 	}
 	button:disabled {
@@ -181,17 +182,13 @@
 		padding-top: 0.65rem;
 	}
 	h4 {
-		margin: 0 0 0.25em;
-		font-family: Georgia, serif;
+		margin-bottom: 0.25em;
 		color: #334b76;
 		border-left: 3px solid currentColor;
 		padding-left: 0.5em;
 	}
 	h2 + section > h3 {
 		margin-top: 0;
-	}
-	p {
-		margin-top: 0.2em;
 	}
 	p,
 	li {
@@ -211,10 +208,13 @@
 		text-decoration: underline;
 		text-underline-offset: 0.13em;
 	}
-	@media (max-width: 32rem) {
-		main {
-			margin-top: 0;
+	@media screen and (width > 32rem) {
+		article {
+			border: 1px solid #e8e8e8;
+			box-shadow: 0 2px 12px rgb(0 0 0 / 6%);
 		}
+	}
+	@media (max-width: 32rem) {
 		article {
 			line-height: 1.35;
 		}
@@ -226,28 +226,30 @@
 	@media print {
 		:global(body:has(main.cv) nav),
 		:global(body:has(main.cv) footer),
+		h1,
 		button {
 			display: none;
 		}
-		:global(#svelte:has(main.cv)),
-		:global(#svelte > div:has(main.cv)) {
+		:global(#svelte:has(main.cv)) {
 			display: block;
+		}
+		:global(#svelte > div:has(main.cv)),
+		main {
 			width: 100%;
 		}
 		main {
-			width: 100%;
 			margin: 0;
+			padding-top: 0;
 		}
 		article {
 			padding: 0;
-			box-shadow: none;
 			font-size: 10pt;
 			line-height: 1.2;
 		}
-		h1 {
+		.name {
 			font-size: 18pt;
 		}
-		h1,
+		header,
 		h2,
 		h3,
 		h4 {
