@@ -1,11 +1,11 @@
 <script lang="ts">
-	import TapedPolaroid from '$lib/components/TapedPolaroid.svelte';
+	import Portrait from './Portrait.svelte';
 </script>
 
 <main>
 	<header>
 		<h1>About</h1>
-		<TapedPolaroid src="/assets/about/ori.jpg" alt="Self portrait" />
+		<Portrait />
 	</header>
 	<section>
 		<h2 id="about">About Self</h2>
