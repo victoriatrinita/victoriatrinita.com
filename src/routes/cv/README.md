@@ -2,6 +2,18 @@
 
 The existing SvelteKit page loads structured content on the server. The document body becomes public on the website. Keep private notes out of it.
 
+## Refresh production on demand
+
+After editing in Google Docs, run this from the project folder.
+
+```sh
+node --env-file=.env -p '"Authorization: Bearer " + process.env.CV_REVALIDATE_SECRET' | \
+  curl --fail-with-body --silent --show-error -X POST \
+    -H @- https://victoriatrinita.com/api/revalidate-cv
+```
+
+If you see `{"refreshed":true}`, reload [your CV](https://victoriatrinita.com/cv).
+
 ## Local setup and deployment
 
 1. Run `pnpm install`. Merge the entries in [.env.example](../../../.env.example) into your local `.env`. Preserve existing settings. Start with `CV_SOURCE=fallback` and run `pnpm dev`. Visit `/cv`.
@@ -24,17 +36,8 @@ Professional Summary, Technical Skills, Education, Certifications, Languages and
 
 The first request after 24 hours fetches and validates a new copy. The [Vercel Runtime Cache](https://vercel.com/docs/functions/functions-api-reference/vercel-functions-package) stores parsed data per document with a 30-day retention request so stale data can cover outages. Entries can be evicted, and regions can have different copies. Local development uses the SDK's process memory. Concurrent requests can refresh together.
 
-To refresh immediately, load the secret into your shell privately and run
-
-```sh
-curl --fail-with-body -X POST https://victoriatrinita.com/api/revalidate-cv \
-  -H "Authorization: Bearer $CV_REVALIDATE_SECRET"
-```
-
-Expect HTTP 200 and `{"refreshed":true}`. Reload the page. A 401 indicates missing or incorrect authorization, 409 means the Google source is disabled, and 502 means the fetch, validation or cache confirmation failed. Check server logs. Invalid documents never replace a valid snapshot.
-
 When Google fails, the server prefers a valid stale snapshot. With no usable snapshot, it displays the local copy only if explicitly enabled, otherwise an unavailable message. To bypass Google entirely, set `CV_SOURCE=fallback` (also the default if unset). Edit [fallback.ts](./fallback.ts) using the existing ordered sections, entries and lines. Use `line('Label', 'https://example.org')` for links or an array of text runs such as `[{ text: 'Category', bold: true }]`. Both sources use the same validation and rendering. Use **Download PDF** to save the displayed CV. The browser loads pdfmake on demand and creates the file locally.
 
 ## Verification
 
-Run `node --test tests/cv.mjs` on Node 24 for simulated Google responses and local cache tests. Run `pnpm check`, `pnpm lint` and `pnpm build`. To verify real synchronization, edit a line in Google Docs, refresh with the command above and reload /cv. Confirm the change and restore the original line if needed.
+Run `node --test tests/cv.mjs` on Node 24 for simulated Google responses and local cache tests. Run `pnpm check`, `pnpm lint` and `pnpm build`. To verify real synchronization, edit a line in Google Docs, follow the [production refresh steps](#refresh-production-on-demand) and reload /cv. Confirm the change and restore the original line if needed.
