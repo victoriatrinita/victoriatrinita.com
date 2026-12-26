@@ -22,6 +22,7 @@
 		"@types/eslint": "^9.6.1",
 		"@types/markdown-it": "^14.1.2",
 		"@types/node": "^25.9.3",
+		"@types/pdfmake": "^0.3.6",
 		"eslint": "^10.5.0",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-svelte": "^3.19.0",
@@ -43,6 +44,7 @@
 		"@vercel/analytics": "^2.0.1",
 		"@vercel/functions": "^4.0.8",
 		"googleapis": "^191.0.0",
+		"pdfmake": "^0.3.16",
 		"yaml": "^2.9.0"
 	}
 }

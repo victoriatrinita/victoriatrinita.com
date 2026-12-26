@@ -33,7 +33,7 @@ curl --fail-with-body -X POST https://victoriatrinita.com/api/revalidate-cv \
 
 Expect HTTP 200 and `{"refreshed":true}`. Reload the page. A 401 indicates missing or incorrect authorization, 409 means the Google source is disabled, and 502 means the fetch, validation or cache confirmation failed. Check server logs. Invalid documents never replace a valid snapshot.
 
-When Google fails, the server prefers a valid stale snapshot. With no usable snapshot, it displays the local copy only if explicitly enabled, otherwise an unavailable message. To bypass Google entirely, set `CV_SOURCE=fallback` (also the default if unset). Edit [fallback.ts](./fallback.ts) using the existing ordered sections, entries and lines. Use `line('Label', 'https://example.org')` for links or an array of text runs such as `[{ text: 'Category', bold: true }]`. Both sources use the same validation and rendering. Use **Print / Save PDF** for browser export.
+When Google fails, the server prefers a valid stale snapshot. With no usable snapshot, it displays the local copy only if explicitly enabled, otherwise an unavailable message. To bypass Google entirely, set `CV_SOURCE=fallback` (also the default if unset). Edit [fallback.ts](./fallback.ts) using the existing ordered sections, entries and lines. Use `line('Label', 'https://example.org')` for links or an array of text runs such as `[{ text: 'Category', bold: true }]`. Both sources use the same validation and rendering. Use **Download PDF** to save the displayed CV. The browser loads pdfmake on demand and creates the file locally.
 
 ## Verification
 
